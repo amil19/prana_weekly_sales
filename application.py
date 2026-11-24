@@ -17,7 +17,7 @@ def upload(df: pl.DataFrame, monthly: bool=False):
     if st.button('Upload'):
         st.session_state['upload_status'] = 'Uploading file...'
         st.write(st.session_state['upload_status'])
-        connections.upload_data(file, df, monthly=monthly)
+        connections.upload_data(df, monthly=monthly)
         if monthly:
             pass
         else:

@@ -25,9 +25,9 @@ def push_data_to_db(df: pl.DataFrame,db_engine: sqlalchemy.Engine, table_name: s
         st.error(f"Database error: {e}")
 
 @st.fragment
-def upload_data(file: TextIO, df: pl.DataFrame, monthly: bool=False):
+def upload_data(df: pl.DataFrame, monthly: bool = False):
     """Function that receives the UI command to upload."""
-    if file and st.session_state['upload_status'] == 'Uploading file...':
+    if st.session_state['upload_status'] == 'Uploading file...':
         if monthly:
             table_name = 'csa_data_monthly'
         else:
